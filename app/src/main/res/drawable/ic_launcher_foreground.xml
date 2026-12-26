@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A tilted pad between two turning arrows. The D-pad and buttons are holes, so it also works as a one-colour icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:rotation="-20">
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M35,40H73A9,9 0,0 1,82 49V59A9,9 0,0 1,73 68H35A9,9 0,0 1,26 59V49A9,9 0,0 1,35 40ZM36,47H40.5V51.75H45.25V56.25H40.5V61H36V56.25H31.25V51.75H36ZM62.6,57.6a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0ZM69.6,50.4a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0Z" />
+        <path android:strokeColor="#7DF0C8" android:strokeWidth="4.5" android:strokeLineCap="round" android:pathData="M37.9,31.1A28,28 0,0 1,70.1 31.1" />
+        <path android:fillColor="#7DF0C8" android:pathData="M75.6,35L73,26.4L66.6,35.6Z" />
+    </group>
+    <group android:pivotX="54" android:pivotY="54" android:rotation="160">
+        <path android:strokeColor="#7DF0C8" android:strokeWidth="4.5" android:strokeLineCap="round" android:pathData="M37.9,31.1A28,28 0,0 1,70.1 31.1" />
+        <path android:fillColor="#7DF0C8" android:pathData="M75.6,35L73,26.4L66.6,35.6Z" />
+    </group>
+</vector>

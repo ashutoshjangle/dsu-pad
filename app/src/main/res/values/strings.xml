@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DSU Pad</string>
+    <string name="no_network">No local network. Join the same Wi-Fi as your computer.</string>
+    <string name="address">%1$s:%2$d</string>
+    <string name="status_waiting">Slot %1$d  ·  Waiting for a client</string>
+    <plurals name="status_connected">
+        <item quantity="one">Slot %1$d  ·  %2$d client connected</item>
+        <item quantity="other">Slot %1$d  ·  %2$d clients connected</item>
+    </plurals>
+    <string name="status_error">Port %1$d can’t be opened: %2$s. Choose another port in Settings.</string>
+    <string name="reset_gyro">Reset gyro</string>
+    <string name="settings">Settings</string>
+    <string name="port">UDP port</string>
+    <string name="port_invalid">Enter a port from 1024 to 65535</string>
+    <string name="slot">Controller slot (the same as in the game)</string>
+    <string name="slot_name">Slot %1$d</string>
+    <string name="motion">Send motion (gyro and accelerometer)</string>
+    <string name="motion_missing">This phone has no gyroscope, so motion is off</string>
+    <string name="dialect">Playing on</string>
+    <string name="dialect_native">Native game ports</string>
+    <string name="dialect_standard">Emulators</string>
+    <string name="haptics">Haptic feedback</string>
+    <string-array name="haptic_strengths">
+        <item>Off</item>
+        <item>Light</item>
+        <item>Medium</item>
+        <item>Strong</item>
+    </string-array>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="pad_description">Game controller. Use several fingers to press buttons and move sticks.</string>
+</resources>
