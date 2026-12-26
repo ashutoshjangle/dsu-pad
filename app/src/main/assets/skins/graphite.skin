@@ -1,0 +1,16 @@
+dsu-pad-skin = 1
+name = Graphite
+background = #1C1D1F
+background-end = #2B2D30
+pattern = stripes
+pattern-color = #0DFFFFFF
+shape = octagon
+button = #3A3D41
+edge = #5A5E64
+text = #F2F3F4
+text-pressed = #17181A
+arrows = #A9AEB5
+stick-base = #141517
+stick = #4A4E53
+pressed-left = #C6F24E
+pressed-right = #C6F24E

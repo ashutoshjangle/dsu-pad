@@ -1,0 +1,16 @@
+dsu-pad-skin = 1
+name = Ember
+background = #1A0D0B
+background-end = #4A1A10
+pattern = hexagons
+pattern-color = #26FF9A4D
+shape = hexagon
+button = #38201A
+edge = #A85A2E
+text = #FFE3CC
+text-pressed = #2A0F08
+arrows = #E08A4F
+stick-base = #241310
+stick = #5A2E20
+pressed-left = #FFB347
+pressed-right = #FF7A3D

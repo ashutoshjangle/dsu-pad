@@ -1,0 +1,15 @@
+dsu-pad-skin = 1
+name = Aurora
+background = #0B1B3A
+background-end = #0E5A5C
+pattern = waves
+pattern-color = #2E7DF5C8
+button = #33A8FFE8
+edge = #7FB8FFE9
+text = #EFFFFA
+text-pressed = #08263A
+arrows = #A6F2DC
+stick-base = #26000F24
+stick = #5C9FF0DD
+pressed-left = #B79CFF
+pressed-right = #7DF5C8

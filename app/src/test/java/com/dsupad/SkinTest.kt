@@ -47,8 +47,9 @@ class SkinTest {
 
     @Test fun `the skins that come with the app are fine`() {
         val files = File("src/main/assets/skins").listFiles()!!
-        assertEquals(setOf("midnight.skin", "daylight.skin", "contrast.skin"), files.map { it.name }.toSet())
-        for (file in files) Skin.parse(file.readText())
+        val names = "midnight daylight contrast aurora ember blueprint stardust graphite candy".split(" ")
+        assertEquals(names.map { "$it.skin" }.toSet(), files.map { it.name }.toSet())
+        assertEquals(names.size, files.map { Skin.parse(it.readText()).name }.toSet().size)
     }
 
     @Test fun `the example in the README works`() {

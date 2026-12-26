@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>DSU Pad</title>
+<meta name="claude:search" content="Product page for DSU Pad, an Android app that turns a phone into a wireless motion gamepad for games and emulators that take DSU controllers. Shows large phone screenshots of nine skins; picking one recolours the whole page. Also covers features, how to connect and where to download. An app landing page.">
+<meta name="description" content="DSU Pad turns an Android phone into a wireless motion gamepad for games and emulators that take DSU controllers.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#5B43D6;--ink:#fff;--deep:#15171C;--on:#E6E8EC;--hot:#45D6A8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Avenir Next",system-ui,sans-serif;overflow-x:clip}
+body,.deep,.go{transition:background-color .4s,color .4s}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,52px);max-width:15em}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.deep{background:var(--deep);color:var(--on)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+header{padding:14px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:6px 24px}
+header a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+header a:hover{text-decoration:underline}
+.logo{gap:10px;margin-right:auto;font-size:20px;font-weight:700}
+.logo img{width:36px;height:36px}
+
+.hero{padding:clamp(16px,2.6vw,36px) max(5vw,16px) clamp(40px,5vw,72px)}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.go{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:16px;background:var(--deep);color:var(--on);font-weight:700;font-size:18px;text-decoration:none}
+.go:hover{text-decoration:underline}
+.small{font-size:15px;margin-top:10px}
+
+/* The phone the screenshots sit in, lying on its side */
+.phone{position:relative;background:#0b0b0d;border-radius:5.2% / 11.5%;padding:1.15%;box-shadow:inset 0 0 0 2px #55565c,inset 0 0 0 4px #1d1d20,0 34px 50px -22px rgb(0 0 0/.5)}
+.phone img{width:100%;border-radius:4.2% / 9.4%}
+.phone::before{content:"";position:absolute;left:3%;top:50%;width:1.7%;aspect-ratio:1;border-radius:50%;background:#050506;box-shadow:0 0 0 1px #2a2a2e;translate:0 -50%}
+.hero .phone{margin-top:clamp(24px,3vw,40px)}
+
+.pick{border:0;margin-top:28px;}
+.pick legend{padding:0;margin-bottom:12px;font-weight:700;font-size:19px}
+.pick div{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 10px;border-radius:14px;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:500;font-size:16px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick i{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1.5px rgb(255 255 255/.55)}
+.pick label:has(:checked){background:var(--deep);color:var(--on)}
+.pick label:has(:focus-visible){outline:3px solid currentColor;outline-offset:3px}
+
+.facts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:44px}
+.facts b{display:block;color:var(--hot);font-size:clamp(46px,6vw,76px);line-height:1;letter-spacing:-.03em;margin-bottom:12px;transition:color .4s}
+.facts p{margin-top:6px}
+
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.wall button{grid-column:span 2;border:0;font:inherit;text-align:left;background:var(--t);color:var(--i);padding:clamp(28px,4vw,56px) clamp(16px,3vw,44px) 22px;cursor:pointer;display:block}
+.wall button:nth-child(-n+3){padding-top:clamp(28px,4vw,48px)}
+.wall .phone{transition:transform .25s}
+.wall button:hover .phone{transform:translateY(-6px)}
+.wall button:focus-visible{outline-offset:-8px}
+.wall span{display:block;margin-top:20px}
+.wall strong{font-size:19px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px 64px;align-items:center}
+.split p{margin-top:16px;max-width:34em}
+ol{list-style:none;counter-reset:n;margin-top:28px!important;display:grid;gap:22px}
+ol li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px}
+ol li::before{content:counter(n);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--on);font-weight:700;font-size:19px;grid-row:span 2}
+ol p{margin:2px 0 0!important}
+code{font:500 .94em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.last{margin-top:clamp(48px,6vw,80px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer{padding:28px max(5vw,16px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+footer p{max-width:44em}
+
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.wall button{grid-column:span 3}.wall button:nth-child(1){grid-column:span 6}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){body{font-size:16px}.lead,.head{grid-template-columns:minmax(0,1fr)}header .in{gap:18px}header .opt{display:none}.wall button,.wall button:nth-child(1){grid-column:span 6}.hero .phone{margin-inline:-6px}}
+@media(max-width:400px){.facts{gap:28px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="#top"><img src="logo.svg" alt="">DSU Pad</a>
+  <a class="opt" href="#features">Features</a>
+  <a href="#skins">Skins</a>
+  <a href="#connect">Connect</a>
+  <a href="https://github.com/ashutoshjangle/dsu-pad">GitHub</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="in">
+  <div class="lead">
+    <h1>Turn your Android phone into a motion gamepad</h1>
+    <div>
+      <a class="go" href="https://github.com/ashutoshjangle/dsu-pad/releases/latest">Download the APK</a>
+      <p class="small">Free, for Android 8.0 or later. Works over Wi-Fi with games and emulators that take DSU controllers.</p>
+    </div>
+  </div>
+  <div class="phone"><img id="shot" src="img/midnight.webp" width="1600" height="720" alt="DSU Pad in the Midnight skin, with two sticks, A and ZR held"></div>
+  <fieldset class="pick" id="pick"><legend>Pick a skin</legend></fieldset>
+</div></section>
+
+<section class="band deep" id="features"><div class="in">
+  <h2>A whole controller, on glass</h2>
+  <ul class="facts">
+    <li><b>200</b><h3>Motion readings a second</h3><p>The phone’s gyroscope and accelerometer, sent at up to this rate. Tap Reset gyro to make any position the centre.</p></li>
+    <li><b>2</b><h3>Sticks, used together</h3><p>Plus a D-pad, shoulder buttons and triggers. Several fingers work at once.</p></li>
+    <li><b>3</b><h3>Haptic strengths</h3><p>A tap you can feel on every press, and a lighter one when a stick reaches its edge.</p></li>
+    <li><b>0</b><h3>Ads, accounts or trackers</h3><p>The app talks only to the programs that connect to it, on your own network.</p></li>
+  </ul>
+</div></section>
+
+<section id="skins">
+  <div class="band"><div class="in head">
+    <h2>Nine looks, one layout</h2>
+    <p>All nine come with the app. A skin changes the colours, button shapes and background, but the buttons never move, so your thumbs don’t have to learn anything. Tap one to dress this page in it.</p>
+  </div></div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section class="band deep"><div class="in split">
+  <div>
+    <h2>Change it in two taps</h2>
+    <p>Tap Skins on the pad and choose from the nine previews. Your game stays connected while you switch.</p>
+    <p>Add from file takes any <code>.skin</code> file on the phone. It is a small text file of colours and shapes, and the <a href="https://github.com/ashutoshjangle/dsu-pad#skins">README shows how to write your own</a>.</p>
+  </div>
+  <div class="phone"><img src="img/picker.webp" width="1600" height="720" loading="lazy" alt="The skin picker, a grid of small previews with the skin in use ticked"></div>
+</div></section>
+
+<section class="band" id="connect"><div class="in">
+  <div class="split">
+    <div>
+      <h2>Connect in three steps</h2>
+      <ol>
+        <li><h3>Join the same network</h3><p>Open DSU Pad with the phone and computer on one Wi-Fi network. It shows an address such as <code>192.168.1.20:26760</code>.</p></li>
+        <li><h3>Enter the address</h3><p>Type it into the DSU settings of your game or emulator, and pick the same slot there and in the app.</p></li>
+        <li><h3>Choose what you play on</h3><p>In Settings, set Playing on to native game ports or emulators, so the buttons and motion match.</p></li>
+      </ol>
+    </div>
+    <div class="phone"><img src="screenshot-settings.png" width="1600" height="720" loading="lazy" alt="The settings, with port, slot, playing on, motion and haptic feedback"></div>
+  </div>
+  <div class="last"><h2>Ready to play?</h2><a class="go" href="https://github.com/ashutoshjangle/dsu-pad/releases/latest">Download the APK</a></div>
+</div></section>
+</main>
+
+<footer class="deep"><div class="in">
+  <p>DSU Pad is an independent project. It is not affiliated with or endorsed by any console, game or emulator maker, and it contains no games or game files.</p>
+  <a href="https://github.com/ashutoshjangle/dsu-pad">Source code on GitHub</a>
+</div></footer>
+
+<script>
+{
+// id, name, page colour, its text, skin background, its text, accent
+const skins = [
+  ['midnight', 'Midnight', '#5B43D6', '#FFFFFF', '#15171C', '#E6E8EC', '#45D6A8'],
+  ['daylight', 'Daylight', '#0B7F5C', '#FFFFFF', '#F4F1EA', '#2B2A33', '#6A4FD8'],
+  ['contrast', 'High contrast', '#FFE600', '#000000', '#000000', '#FFFFFF', '#FFE600'],
+  ['aurora', 'Aurora', '#7DF5C8', '#08263A', '#0B1B3A', '#EFFFFA', '#B79CFF'],
+  ['ember', 'Ember', '#FF7A3D', '#1A0D0B', '#1A0D0B', '#FFE3CC', '#FFB347'],
+  ['blueprint', 'Blueprint', '#FFD966', '#0B2C57', '#0F3D75', '#EAF3FF', '#FFD966'],
+  ['stardust', 'Stardust', '#F5B8E8', '#24103F', '#140B2E', '#FFF4D6', '#FFD98A'],
+  ['graphite', 'Graphite', '#C6F24E', '#17181A', '#1C1D1F', '#F2F3F4', '#C6F24E'],
+  ['candy', 'Candy', '#F0A9CB', '#3D2349', '#FFE3EF', '#4A2C59', '#B0418A'],
+];
+const $ = id => document.getElementById(id);
+const pill = ([id, name, bg, , deep]) =>
+  `<label><input type="radio" name="skin" id="skin-${id}" value="${id}"><i style="--a:${deep};--b:${bg}"></i>${name}</label>`;
+$('pick').insertAdjacentHTML('beforeend', `<div>${skins.map(pill).join('')}</div>`);
+$('wall').innerHTML = skins.map(([id, name, bg, ink]) =>
+  `<button type="button" data-id="${id}" style="--t:${bg};--i:${ink}"><div class="phone"><img src="img/${id}.webp" width="1600" height="720" loading="lazy" alt=""></div><span><strong>${name}</strong></span></button>`).join('');
+
+function wear(id) {
+  const [, name, bg, ink, deep, on, hot] = skins.find(s => s[0] === id);
+  const root = document.documentElement.style;
+  Object.entries({bg, ink, deep, on, hot}).forEach(([k, v]) => root.setProperty('--' + k, v));
+  $('shot').src = `img/${id}.webp`;
+  $('shot').alt = `DSU Pad in the ${name} skin, with two sticks, A and ZR held`;
+  $('skin-' + id).checked = true;
+  document.querySelectorAll('#wall button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+}
+$('pick').addEventListener('change', e => wear(e.target.value));
+$('wall').addEventListener('click', e => { const b = e.target.closest('button'); if (b) wear(b.dataset.id); });
+wear('midnight');
+}
+</script>
+</body>
+</html>

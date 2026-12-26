@@ -60,6 +60,9 @@ class SkinStore(private val context: Context) {
     }
 
     private companion object {
-        val BUILT_IN = listOf("midnight.skin", "daylight.skin", "contrast.skin")
+        /** The first is the default. */
+        val BUILT_IN = listOf(
+            "midnight", "daylight", "contrast", "aurora", "ember", "blueprint", "stardust", "graphite", "candy",
+        ).map { "$it.skin" }
     }
 }

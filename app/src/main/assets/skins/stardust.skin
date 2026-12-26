@@ -1,0 +1,15 @@
+dsu-pad-skin = 1
+name = Stardust
+background = #140B2E
+background-end = #3B1B57
+pattern = stars
+pattern-color = #99FFF4D6
+button = #3D2A5E
+edge = #6E4FA3
+text = #FFF4D6
+text-pressed = #24103F
+arrows = #C9A7F5
+stick-base = #1D1140
+stick = #573B85
+pressed-left = #F5B8E8
+pressed-right = #FFD98A

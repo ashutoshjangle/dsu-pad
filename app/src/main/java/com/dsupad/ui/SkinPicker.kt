@@ -8,8 +8,9 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
-import android.widget.HorizontalScrollView
+import android.widget.GridLayout
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import com.dsupad.R
 import com.dsupad.skin.Skin
@@ -19,13 +20,20 @@ import com.dsupad.dsu.Button as PadButton
 
 /** Shows a small picture of every skin to choose from. */
 object SkinPicker {
+    private const val COLUMNS = 3
+
     fun show(
         context: Context, skins: List<SkinStore.Entry>, current: String,
         choose: (SkinStore.Entry) -> Unit, remove: (SkinStore.Entry) -> Unit, addFile: () -> Unit,
     ) {
         val dp = context.resources.displayMetrics.density
         lateinit var dialog: AlertDialog
-        val row = LinearLayout(context).apply { setPadding((16 * dp).toInt(), (12 * dp).toInt(), (16 * dp).toInt(), 0) }
+        // Three across. The dialog takes 65% of the screen's width, with 16 dp of margin and 16 dp of padding each side.
+        val width = ((context.resources.configuration.screenWidthDp * 0.65f - 64) / COLUMNS - 16).coerceAtLeast(90f)
+        val grid = GridLayout(context).apply {
+            columnCount = COLUMNS
+            setPadding((16 * dp).toInt(), (8 * dp).toInt(), (16 * dp).toInt(), 0)
+        }
         var chosenTile: View? = null
         for (entry in skins) {
             val chosen = entry.id == current
@@ -37,11 +45,11 @@ object SkinPicker {
             tile.addView(Preview(context, entry.skin).apply {
                 contentDescription = context.getString(if (chosen) R.string.skin_chosen else R.string.skin_choose, entry.skin.name)
                 setOnClickListener { dialog.dismiss(); choose(entry) }
-            }, (222 * dp).toInt(), (100 * dp).toInt())
+            }, (width * dp).toInt(), (width * 0.45f * dp).toInt())
             tile.addView(TextView(context).apply {
                 text = if (chosen) context.getString(R.string.skin_name_chosen, entry.skin.name) else entry.skin.name
                 gravity = Gravity.CENTER
-                setPadding(0, (8 * dp).toInt(), 0, 0)
+                setPadding(0, (6 * dp).toInt(), 0, (6 * dp).toInt())
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             })
             if (entry.added) tile.addView(Button(context, null, android.R.attr.borderlessButtonStyle).apply {
@@ -50,17 +58,17 @@ object SkinPicker {
                 contentDescription = context.getString(R.string.skin_remove_named, entry.skin.name)
                 setOnClickListener { dialog.dismiss(); remove(entry) }
             }, WRAP_CONTENT, WRAP_CONTENT)
-            row.addView(tile)
+            grid.addView(tile)
             if (chosen) chosenTile = tile
         }
-        val scroller = HorizontalScrollView(context).apply { addView(row) }
+        val scroller = ScrollView(context).apply { addView(grid) }
         dialog = AlertDialog.Builder(context, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle(R.string.skins)
             .setView(scroller)
             .setNeutralButton(R.string.skin_add) { _, _ -> addFile() }
             .setNegativeButton(R.string.close, null)
             .show()
-        chosenTile?.let { tile -> scroller.post { scroller.scrollTo(tile.left - row.paddingLeft, 0) } }
+        chosenTile?.let { tile -> scroller.post { scroller.scrollTo(0, tile.top - grid.paddingTop) } }
     }
 
     /** The pad in small, with a few controls held to show the pressed colours. */

@@ -1,0 +1,16 @@
+dsu-pad-skin = 1
+name = Candy
+background = #FFE3EF
+background-end = #D9ECFF
+pattern = dots
+pattern-color = #66FFFFFF
+shape = square
+button = #FFFFFF
+edge = #F0A9CB
+text = #5B3A6B
+text-pressed = #FFFFFF
+arrows = #A678B8
+stick-base = #80FFFFFF
+stick = #FFC7DF
+pressed-left = #B0418A
+pressed-right = #5A57C9

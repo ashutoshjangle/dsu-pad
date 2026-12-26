@@ -1,0 +1,16 @@
+dsu-pad-skin = 1
+name = Blueprint
+background = #0F3D75
+background-end = #0B2C57
+pattern = grid
+pattern-color = #2BCFE4FF
+shape = square
+button = #1F000000
+edge = #CFE4FF
+text = #EAF3FF
+text-pressed = #0B2C57
+arrows = #CFE4FF
+stick-base = #1A000000
+stick = #33CFE4FF
+pressed-left = #FFFFFF
+pressed-right = #FFD966

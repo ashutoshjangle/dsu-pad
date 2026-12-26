@@ -2,13 +2,15 @@
 <h1 align="center">DSU Pad</h1>
 <p align="center">Turns an Android phone into a wireless motion gamepad for programs that take DSU controllers.</p>
 
+<p align="center"><a href="https://ashutoshjangle.github.io/dsu-pad/">See every skin on the website</a></p>
+
 ![The gamepad](docs/screenshot-pad.png)
 
 - Two sticks, a D-pad and all buttons, with several fingers at once
 - The phone's gyroscope and accelerometer, at up to 200 readings a second
 - **Reset gyro**: hold the phone however you like and make that the centre
 - Haptic feedback, in three strengths
-- Skins, with three included and more from files
+- Nine skins, and more from files
 - No ads, accounts or tracking. It talks only to the programs that connect to it
 
 ## Install
@@ -46,7 +48,8 @@ A game's rumble does not reach the phone.
 
 ## Skins
 
-Tap **Skins** to change how the pad looks. **Add from file** takes a `.skin` file saved on the phone.
+Tap **Skins** to change how the pad looks. Midnight, Daylight, High contrast, Aurora, Ember, Blueprint, Stardust,
+Graphite and Candy come with the app. **Add from file** takes a `.skin` file saved on the phone.
 A skin changes colours, button shapes and the background, never where the buttons are or what they do.
 
 ![Skins](docs/screenshot-skins.png)
@@ -76,7 +79,7 @@ pressed-left = #FFC857
 pressed-right = #7BDFF2
 ```
 
-Colours are `#RRGGBB`, or `#AARRGGBB` to see through them. Adding a skin with the same name replaces the old one.
+Colours are `#RRGGBB`, or `#AARRGGBB` to see through them. Adding a skin again under the same name replaces the one you added before.
 
 ## Check it without a game
 
