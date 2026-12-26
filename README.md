@@ -8,6 +8,7 @@
 - The phone's gyroscope and accelerometer, at up to 200 readings a second
 - **Reset gyro**: hold the phone however you like and make that the centre
 - Haptic feedback, in three strengths
+- Skins, with three included and more from files
 - No ads, accounts or tracking. It talks only to the programs that connect to it
 
 ## Install
@@ -42,6 +43,40 @@ and so can connecting the computer to the phone's hotspot.
 
 The phone vibrates when you press a button, and lightly when a stick reaches its edge. This is the app's own feedback.
 A game's rumble does not reach the phone.
+
+## Skins
+
+Tap **Skins** to change how the pad looks. **Add from file** takes a `.skin` file saved on the phone.
+A skin changes colours, button shapes and the background, never where the buttons are or what they do.
+
+![Skins](docs/screenshot-skins.png)
+
+A skin is a small text file, so you can make your own:
+
+```properties
+dsu-pad-skin = 1
+name = My skin
+background = #101820
+# optional, for a gradient
+background-end = #203040
+# optional: none, dots, grid, stripes, waves, stars, hexagons
+pattern = dots
+pattern-color = #22FFFFFF
+# optional: circle, square, hexagon, octagon
+shape = circle
+button = #2A3A4A
+# optional outline
+edge = #4A5A6A
+text = #FFFFFF
+text-pressed = #000000
+arrows = #A0B0C0
+stick-base = #182430
+stick = #3A4A5A
+pressed-left = #FFC857
+pressed-right = #7BDFF2
+```
+
+Colours are `#RRGGBB`, or `#AARRGGBB` to see through them. Adding a skin with the same name replaces the old one.
 
 ## Check it without a game
 

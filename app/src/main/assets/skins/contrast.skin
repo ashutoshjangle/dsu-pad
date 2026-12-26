@@ -1,0 +1,12 @@
+dsu-pad-skin = 1
+name = High contrast
+background = #000000
+button = #000000
+edge = #FFFFFF
+text = #FFFFFF
+text-pressed = #000000
+arrows = #FFFFFF
+stick-base = #000000
+stick = #FFFFFF
+pressed-left = #FFE600
+pressed-right = #FFE600

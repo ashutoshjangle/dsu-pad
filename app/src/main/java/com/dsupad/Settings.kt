@@ -11,10 +11,13 @@ import kotlin.random.Random
 data class Settings(
     val port: Int, val slot: Int, val motion: Boolean, val dialect: DsuDialect,
     val haptics: HapticStrength,
+    /** From [com.dsupad.skin.SkinStore]; null for the default skin. */
+    val skin: String?,
 ) {
     fun save(context: Context) = prefs(context).edit()
         .putInt("port", port).putInt("slot", slot).putBoolean("motion", motion)
         .putString(DIALECT, dialect.name).putString("haptics", haptics.name)
+        .putString("skin", skin)
         .apply()
 
     companion object {
@@ -28,6 +31,7 @@ data class Settings(
                 motion = getBoolean("motion", true),
                 dialect = DsuDialect.entries.find { it.name == getString(DIALECT, null) } ?: DsuDialect.NATIVE,
                 haptics = HapticStrength.entries.find { it.name == getString("haptics", null) } ?: HapticStrength.MEDIUM,
+                skin = getString("skin", null),
             )
         }
 

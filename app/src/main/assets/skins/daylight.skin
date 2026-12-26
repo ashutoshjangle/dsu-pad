@@ -1,0 +1,13 @@
+dsu-pad-skin = 1
+name = Daylight
+background = #F4F1EA
+background-end = #E3DED3
+button = #FFFFFF
+edge = #C9C2B4
+text = #2B2A33
+text-pressed = #FFFFFF
+arrows = #77727F
+stick-base = #E9E4DA
+stick = #FFFFFF
+pressed-left = #6A4FD8
+pressed-right = #0B7F5C

@@ -2,6 +2,7 @@ package com.dsupad
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
@@ -30,6 +31,7 @@ import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
 import com.dsupad.dsu.Battery
 import com.dsupad.dsu.DsuDialect
 import com.dsupad.dsu.DsuProtocol
@@ -39,7 +41,10 @@ import com.dsupad.input.HapticStrength
 import com.dsupad.input.Haptics
 import com.dsupad.input.MotionSource
 import com.dsupad.input.PadState
+import com.dsupad.skin.SkinBackground
+import com.dsupad.skin.SkinStore
 import com.dsupad.ui.PadView
+import com.dsupad.ui.SkinPicker
 import java.io.IOException
 
 /** The pad, with the server's address in the middle. The server runs while this screen is showing. */
@@ -48,10 +53,14 @@ class MainActivity : Activity() {
     private lateinit var motion: MotionSource
     private lateinit var haptics: Haptics
     private lateinit var settings: Settings
+    private lateinit var skins: SkinStore
+    private lateinit var content: FrameLayout
     private lateinit var pad: PadView
     private lateinit var address: TextView
     private lateinit var status: TextView
     private lateinit var resetGyro: Button
+    private lateinit var openSkins: Button
+    private lateinit var openSettings: Button
     private lateinit var wifiLock: WifiManager.WifiLock
 
     private var session: PadSession? = null
@@ -77,12 +86,15 @@ class MainActivity : Activity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         motion = MotionSource(this)
         settings = Settings.load(this)
+        skins = SkinStore(this)
         haptics = Haptics(this).apply { strength = settings.haptics }
         val mode = if (Build.VERSION.SDK_INT >= 29) WifiManager.WIFI_MODE_FULL_LOW_LATENCY
         else @Suppress("DEPRECATION") WifiManager.WIFI_MODE_FULL_HIGH_PERF
         wifiLock = applicationContext.getSystemService(WifiManager::class.java).createWifiLock(mode, "dsu-pad")
         wifiLock.setReferenceCounted(false)
-        setContentView(createContent())
+        content = createContent()
+        setContentView(content)
+        wear(skins.get(settings.skin))
     }
 
     override fun onStart() {
@@ -163,19 +175,17 @@ class MainActivity : Activity() {
         battery = Battery.of(level * 100 / scale, now.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0)
     }
 
-    private fun createContent(): View {
-        pad = PadView(this, state, haptics)
+    private fun createContent(): FrameLayout {
+        pad = PadView(this, state, haptics, skins.get(settings.skin).skin)
         address = TextView(this).apply {
             textSize = 18f
             gravity = Gravity.CENTER
-            setTextColor(0xFFE6E8EC.toInt())
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             setTextIsSelectable(false)
         }
         status = TextView(this).apply {
             textSize = 13f
             gravity = Gravity.CENTER
-            setTextColor(0xFFA9AFBC.toInt())
         }
         resetGyro = Button(this, null, android.R.attr.borderlessButtonStyle).apply {
             setText(R.string.reset_gyro)
@@ -185,7 +195,12 @@ class MainActivity : Activity() {
                 motion.reset()
             }
         }
-        val button = Button(this, null, android.R.attr.borderlessButtonStyle).apply {
+        openSkins = Button(this, null, android.R.attr.borderlessButtonStyle).apply {
+            setText(R.string.skins)
+            isAllCaps = false
+            setOnClickListener { showSkins() }
+        }
+        openSettings = Button(this, null, android.R.attr.borderlessButtonStyle).apply {
             setText(R.string.settings)
             isAllCaps = false
             setOnClickListener { showSettings() }
@@ -196,7 +211,8 @@ class MainActivity : Activity() {
             addView(address, WRAP_CONTENT, WRAP_CONTENT)
             addView(status, WRAP_CONTENT, WRAP_CONTENT)
             addView(resetGyro, WRAP_CONTENT, WRAP_CONTENT)
-            addView(button, WRAP_CONTENT, WRAP_CONTENT)
+            addView(openSkins, WRAP_CONTENT, WRAP_CONTENT)
+            addView(openSettings, WRAP_CONTENT, WRAP_CONTENT)
         }
         pad.onLayout = { layout ->
             val width = layout.centerWidth.toInt()
@@ -209,6 +225,56 @@ class MainActivity : Activity() {
             addView(pad, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
             addView(center, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.CENTER))
         }
+    }
+
+    /** Puts a skin on the screen and remembers it. The connection to the game is not touched. */
+    private fun wear(entry: SkinStore.Entry) {
+        val skin = entry.skin
+        content.background = SkinBackground(skin)
+        pad.setSkin(skin)
+        for (view in listOf(address, resetGyro, openSkins, openSettings)) view.setTextColor(skin.text)
+        status.setTextColor(skin.text and 0xFFFFFF or (0xBF shl 24))
+        if (entry.id != settings.skin) settings = settings.copy(skin = entry.id).also { it.save(this) }
+    }
+
+    private fun showSkins(): Unit = SkinPicker.show(
+        this, skins.all(), skins.get(settings.skin).id,
+        choose = ::wear,
+        remove = { entry ->
+            skins.remove(entry)
+            if (entry.id == settings.skin) wear(skins.get(null))
+            showSkins()
+        },
+        addFile = {
+            // Phones do not know the .skin file type, so every file can be picked and is checked when it is read.
+            val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+            try {
+                startActivityForResult(pick, PICK_SKIN)
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(this, R.string.skin_no_picker, Toast.LENGTH_LONG).show()
+            }
+        },
+    )
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(request: Int, result: Int, data: Intent?) {
+        val uri = data?.data
+        if (request != PICK_SKIN || result != RESULT_OK || uri == null) return
+        val problem = try {
+            wear(skins.add(uri))
+            return
+        } catch (e: IOException) {
+            e.message
+        } catch (e: IllegalArgumentException) {
+            e.message
+        } catch (e: SecurityException) {
+            e.message
+        }
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(R.string.skin_failed)
+            .setMessage(getString(R.string.skin_failed_why, problem))
+            .setPositiveButton(R.string.close, null)
+            .show()
     }
 
     private fun showSettings() {
@@ -272,8 +338,8 @@ class MainActivity : Activity() {
                 port.error = getString(R.string.port_invalid)
                 return@setOnClickListener
             }
-            settings = Settings(
-                number, slot.selectedItemPosition,
+            settings = settings.copy(
+                port = number, slot = slot.selectedItemPosition,
                 motion = if (motion.available) useMotion.isChecked else settings.motion,
                 dialect = DsuDialect.entries[dialect.selectedItemPosition],
                 haptics = HapticStrength.entries[strength.selectedItemPosition],
@@ -300,5 +366,9 @@ class MainActivity : Activity() {
                 View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
                 View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         }
+    }
+
+    private companion object {
+        const val PICK_SKIN = 1
     }
 }

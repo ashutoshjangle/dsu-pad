@@ -3,11 +3,7 @@ package com.dsupad.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.Rect
-import android.graphics.Typeface
 import android.os.Build
 import android.view.MotionEvent
 import android.view.View
@@ -15,10 +11,13 @@ import com.dsupad.R
 import com.dsupad.dsu.Button
 import com.dsupad.input.Haptics
 import com.dsupad.input.PadState
+import com.dsupad.skin.Skin
 import kotlin.math.hypot
 
 /** Draws the controller and turns touches into [state]. */
-class PadView(context: Context, private val state: PadState, private val haptics: Haptics) : View(context) {
+class PadView(
+    context: Context, private val state: PadState, private val haptics: Haptics, skin: Skin,
+) : View(context) {
     var onLayout: ((PadLayout) -> Unit)? = null
 
     private var layout: PadLayout? = null
@@ -31,14 +30,12 @@ class PadView(context: Context, private val state: PadState, private val haptics
         var atEdge = false
     }
 
-    private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textAlign = Paint.Align.CENTER
-        typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+    private var painter = PadPainter(skin)
+
+    fun setSkin(skin: Skin) {
+        painter = PadPainter(skin)
+        invalidate()
     }
-    private val path = Path()
-    private val leftColor = context.getColor(R.color.left)
-    private val rightColor = context.getColor(R.color.right)
 
     init {
         contentDescription = context.getString(R.string.pad_description)
@@ -117,96 +114,7 @@ class PadView(context: Context, private val state: PadState, private val haptics
     }
 
     override fun onDraw(canvas: Canvas) {
-        val pad = layout ?: return
-        val u = pad.unit
-        for (s in pad.shoulders) {
-            fill.color = if (s.button in pressed) accent(s.button) else CONTROL
-            canvas.drawRoundRect(
-                s.x - s.halfWidth, s.y - s.halfHeight, s.x + s.halfWidth, s.y + s.halfHeight, 5 * u, 5 * u, fill,
-            )
-            text(canvas, s.button.name, s.x, s.y, 5 * u, s.button in pressed)
-        }
-        for (r in pad.rounds) {
-            val down = r.button in pressed
-            fill.color = if (down) accent(r.button) else CONTROL
-            canvas.drawCircle(r.x, r.y, r.radius, fill)
-            when (r.button) {
-                Button.HOME -> home(canvas, r.x, r.y, r.radius * 0.5f, ink(down))
-                Button.CAPTURE -> {
-                    fill.color = ink(down)
-                    val h = r.radius * 0.42f
-                    canvas.drawRoundRect(r.x - h, r.y - h, r.x + h, r.y + h, h * 0.3f, h * 0.3f, fill)
-                }
-                Button.PLUS -> text(canvas, "+", r.x, r.y, 8 * u, down)
-                Button.MINUS -> text(canvas, "−", r.x, r.y, 8 * u, down)
-                Button.LS, Button.RS -> text(canvas, r.button.name, r.x, r.y, 4 * u, down)
-                else -> text(canvas, r.button.name, r.x, r.y, 7 * u, down)
-            }
-        }
-        drawDPad(canvas, pad.dpad)
-        drawStick(canvas, pad.leftStick)
-        drawStick(canvas, pad.rightStick)
-    }
-
-    private fun drawDPad(canvas: Canvas, d: PadLayout.DPad) {
-        val arm = d.radius * 0.34f
-        fill.color = CONTROL
-        canvas.drawRoundRect(d.x - d.radius, d.y - arm, d.x + d.radius, d.y + arm, arm * 0.4f, arm * 0.4f, fill)
-        canvas.drawRoundRect(d.x - arm, d.y - d.radius, d.x + arm, d.y + d.radius, arm * 0.4f, arm * 0.4f, fill)
-        for ((button, angle) in listOf(Button.UP to 0f, Button.RIGHT to 90f, Button.DOWN to 180f, Button.LEFT to 270f)) {
-            canvas.save()
-            canvas.rotate(angle, d.x, d.y)
-            fill.color = if (button in pressed) leftColor else MUTED
-            val tip = d.y - d.radius * 0.84f
-            path.rewind()
-            path.moveTo(d.x, tip)
-            path.lineTo(d.x + arm * 0.6f, tip + arm * 0.9f)
-            path.lineTo(d.x - arm * 0.6f, tip + arm * 0.9f)
-            path.close()
-            canvas.drawPath(path, fill)
-            canvas.restore()
-        }
-    }
-
-    private fun drawStick(canvas: Canvas, s: PadLayout.Stick) {
-        val axes = deflection.getValue(s.right)
-        val held = fingers.values.any { it.stick?.right == s.right }
-        fill.color = WELL
-        canvas.drawCircle(s.x, s.y, s.radius, fill)
-        fill.color = if (held) (if (s.right) rightColor else leftColor) else KNOB
-        canvas.drawCircle(s.x + axes[0] * s.radius * 0.6f, s.y - axes[1] * s.radius * 0.6f, s.radius * 0.52f, fill)
-    }
-
-    private fun home(canvas: Canvas, x: Float, y: Float, r: Float, color: Int) {
-        fill.color = color
-        path.rewind()
-        path.moveTo(x, y - r)
-        path.lineTo(x + r, y)
-        path.lineTo(x + r * 0.65f, y)
-        path.lineTo(x + r * 0.65f, y + r * 0.8f)
-        path.lineTo(x - r * 0.65f, y + r * 0.8f)
-        path.lineTo(x - r * 0.65f, y)
-        path.lineTo(x - r, y)
-        path.close()
-        canvas.drawPath(path, fill)
-    }
-
-    private fun text(canvas: Canvas, s: String, x: Float, y: Float, size: Float, down: Boolean) {
-        label.textSize = size
-        label.color = ink(down)
-        canvas.drawText(s, x, y - (label.ascent() + label.descent()) / 2, label)
-    }
-
-    private fun ink(down: Boolean) = if (down) INK_ON_ACCENT else INK
-    private fun accent(b: Button) = if (b in LEFT_HAND) leftColor else rightColor
-
-    private companion object {
-        val CONTROL = Color.parseColor("#2A2E37")
-        val WELL = Color.parseColor("#1E2128")
-        val KNOB = Color.parseColor("#3A3F4B")
-        val MUTED = Color.parseColor("#8A91A0")
-        val INK = Color.parseColor("#E6E8EC")
-        val INK_ON_ACCENT = Color.parseColor("#15171C")
-        val LEFT_HAND = setOf(Button.L, Button.ZL, Button.LS, Button.MINUS, Button.CAPTURE)
+        val held = fingers.values.mapNotNullTo(mutableSetOf()) { it.stick?.right }
+        painter.draw(canvas, layout ?: return, pressed, held, deflection)
     }
 }

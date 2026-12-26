@@ -1,0 +1,11 @@
+dsu-pad-skin = 1
+name = Midnight
+background = #15171C
+button = #2A2E37
+text = #E6E8EC
+text-pressed = #15171C
+arrows = #8A91A0
+stick-base = #1E2128
+stick = #3A3F4B
+pressed-left = #9B8CFF
+pressed-right = #45D6A8

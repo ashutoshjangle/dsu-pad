@@ -10,6 +10,17 @@
     </plurals>
     <string name="status_error">Port %1$d can’t be opened: %2$s. Choose another port in Settings.</string>
     <string name="reset_gyro">Reset gyro</string>
+    <string name="skins">Skins</string>
+    <string name="skin_add">Add from file</string>
+    <string name="skin_remove">Remove</string>
+    <string name="skin_remove_named">Remove %1$s</string>
+    <string name="skin_choose">Use the skin %1$s</string>
+    <string name="skin_chosen">%1$s, the skin in use</string>
+    <string name="skin_name_chosen">✓ %1$s</string>
+    <string name="skin_failed">This skin can’t be added</string>
+    <string name="skin_failed_why">There is a problem with the file: %1$s.</string>
+    <string name="skin_no_picker">This phone has no app to pick files with</string>
+    <string name="close">Close</string>
     <string name="settings">Settings</string>
     <string name="port">UDP port</string>
     <string name="port_invalid">Enter a port from 1024 to 65535</string>
